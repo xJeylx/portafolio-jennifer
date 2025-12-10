@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portafolio - Jennifer Yépez</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="brand">Jennifer Yépez</div>
+        <div class="lead">Estudiante — Desarrollo web / Java / PHP • Portafolio académico</div>
+      </div>
+      <nav>
+        <a class="btn" href="#projects">Proyectos</a>
+      </nav>
+    </header>
+
+    <section style="margin-top:20px">
+      <div class="grid">
+        <div class="card">
+          <h2>Sobre mí</h2>
+          <p class="meta">Soy estudiante de Ingeniería en Tecnologías de la Información. Trabajo con HTML, CSS, JavaScript, Java y PHP. Me interesa desarrollar interfaces limpias, accesibles y proyectos prácticos para mostrar en mi portafolio.</p>
+
+          <h3 style="margin-top:14px">Tecnologías</h3>
+          <p class="meta">HTML • CSS • JavaScript • PHP • MySQL • Java • Git • GitHub</p>
+
+          <h3 style="margin-top:14px">Contacto</h3>
+          <p class="meta">Correo: 2330149@upv.edu.mx • GitHub: <a href="https://github.com/xjeylx" target="_blank">xjeylx</a></p>
+        </div>
+
+       <aside class="card">
+  <h3>Sobre mí</h3>
+  <p class="meta" style="margin-top:8px">
+    Soy Jennifer, estudiante de Ingeniería en Tecnologías de la Información interesada en el desarrollo web y aplicaciones. Me gusta crear interfaces claras, accesibles y funcionales, y siempre busco aprender y mejorar en cada proyecto que realizo. Mi objetivo es crecer como profesional, colaborar con equipos y entregar soluciones prácticas y bien diseñadas. Este portafolio refleja algunos de mis proyectos y aprendizajes.
+  </p>
+</aside>
+
+      </div>
+    </section>
+
+   <section id="projects" style="margin-top:22px">
+  <div class="card">
+    <h2>Proyectos / Actividades</h2>
+    <div class="projects" style="margin-top:12px">
+      <!-- Proyecto 1: Tametsi -->
+      <div class="project-card">
+        <h3>Tametsi — Demo</h3>
+        <p class="meta">Aplicación web replicando Tametsi con al menos 5 mapas. Figuras con colores distintos y contador de minas por color.</p>
+        <p class="meta">Tecnologías: HTML, CSS, JavaScript</p>
+        <div style="margin-top:10px">
+          <a class="btn" href="https://tametsi.free.nf/" target="_blank">Abrir demo</a>
+          <a class="btn" style="background:#444;margin-left:8px" href="#" onclick="openModal('tametsi')">Ver imagen</a>
+        </div>
+      </div>
+
+      <!-- Proyecto 2: Juego de Bloques -->
+      <div class="project-card">
+        <h3>Juego de Bloques — Demo</h3>
+        <p class="meta">Juego tipo Arkanoid donde mueves la barra para rebotar la pelota y romper bloques.</p>
+        <p class="meta">Tecnologías: HTML, CSS, JavaScript</p>
+        <div style="margin-top:10px">
+          <a class="btn" href="https://blockgame.free.nf/" target="_blank">Abrir demo</a>
+          <a class="btn" style="background:#444;margin-left:8px" href="#" onclick="openModal('bloques')">Ver imagen</a>
+        </div>
+      </div>
+
+      <!-- Proyecto 3: Clon de Pinterest -->
+      <div class="project-card">
+        <h3>Clon de Pinterest — Presentación visual</h3>
+        <p class="meta">Presentación visual del clon de Pinterest. Frontend con HTML/CSS y demo visual del backend (PHP/MySQL) — autenticación, publicaciones, interfaz dinámica.</p>
+        <p class="meta">Tecnologías: HTML, CSS, PHP, MySQL</p>
+        <div style="margin-top:10px">
+          <a class="btn" href="#" onclick="openModal('pinterest')">Ver proyecto</a>
+        </div>
+      </div>
+
+      <!-- Proyecto 4: Imagen decorativa -->
+<div class="project-card">
+  <img src="assets/images/cina.png" alt="Decoración" style="width:100%; height:250px; object-fit:cover; border-radius:10px;">
+</div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+    <footer>
+      Hecho por Jennifer Yépez • Portafolio académico
+    </footer>
+  </div>
+
+  <!-- Modales con placeholders de imágenes -->
+<div id="modal" class="modal" onclick="closeModal(event)">
+  <div class="box" id="modal-box">
+    <!-- contenido dinámico -->
+  </div>
+</div>
+<script>
+function openModal(which){
+  const box = document.getElementById('modal-box');
+  let html='';
+  if(which==='pinterest'){
+    html += '<h2>Clon de Pinterest — Galería</h2>';
+    html += '<div style="max-height:500px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; margin-top:12px;">';
+    for(let i=1;i<=3;i++){
+      html += '<img src="assets/images/p'+i+'.jpg" alt="Pinterest '+i+'" style="width:100%; border-radius:8px;">';
+    }
+    html += '</div>';
+    html += '<p class="meta" style="margin-top:12px;">Descripción: Clon visual. Backend: parcial / demo visual.</p>';
+  } else if(which==='tametsi'){
+    html += '<h2>Tametsi — Preview</h2>';
+    html += '<p class="meta">Imagen representativa del juego.</p>';
+    html += '<img class="hero-img" src="assets/images/tametsi.jpg" alt="Tametsi">';
+  } else if(which==='bloques'){
+    html += '<h2>Juego de Bloques — Preview</h2>';
+    html += '<p class="meta">Imagen representativa del juego.</p>';
+    html += '<img class="hero-img" src="assets/images/bloques.jpg" alt="Bloques">';
+  }
+  html += '<div style="margin-top:12px;text-align:right"><button onclick="closeModal(event)" class="btn">Cerrar</button></div>';
+  box.innerHTML = html;
+  document.getElementById('modal').classList.add('active');
+}
+
+function closeModal(e){
+  if(e.target.id==='modal' || e.target.tagName==='BUTTON'){
+    document.getElementById('modal').classList.remove('active');
+  }
+}
+</script>
+
+</body>
+</html>
